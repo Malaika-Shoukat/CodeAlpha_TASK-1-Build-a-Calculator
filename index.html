@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Neumorphic Calculator</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main class="calculator" id="calculator" aria-label="Calculator">
+            <!-- Display: previous expression (dim) + current value (large) -->
+            <section class="display" aria-live="polite">
+                <div class="display__history" id="history"></div>
+                <output class="display__current" id="current">0</output>
+            </section>
+
+            <!-- Keypad: 4 x 5 grid. Behaviour is driven by data-* attributes. -->
+            <section class="keypad" aria-label="Keypad">
+                <button class="btn btn--accent" data-action="clear"
+                    aria-label="All clear">AC</button>
+                <button class="btn btn--accent" data-action="delete"
+                    aria-label="Delete">DEL</button>
+                <button class="btn btn--accent" data-action="percent"
+                    aria-label="Percent">%</button>
+                <button class="btn btn--accent" data-operator="/"
+                    aria-label="Divide">/</button>
+
+                <button class="btn" data-number="7">7</button>
+                <button class="btn" data-number="8">8</button>
+                <button class="btn" data-number="9">9</button>
+                <button class="btn btn--accent" data-operator="*"
+                    aria-label="Multiply">*</button>
+
+                <button class="btn" data-number="4">4</button>
+                <button class="btn" data-number="5">5</button>
+                <button class="btn" data-number="6">6</button>
+                <button class="btn btn--accent" data-operator="-"
+                    aria-label="Subtract">-</button>
+
+                <button class="btn" data-number="1">1</button>
+                <button class="btn" data-number="2">2</button>
+                <button class="btn" data-number="3">3</button>
+                <button class="btn btn--accent" data-operator="+"
+                    aria-label="Add">+</button>
+
+                <button class="btn" data-number="00"
+                    aria-label="Double zero">00</button>
+                <button class="btn" data-number="0">0</button>
+                <button class="btn" data-action="decimal"
+                    aria-label="Decimal point">.</button>
+                <button class="btn btn--equals" data-action="equals"
+                    aria-label="Equals">=</button>
+            </section>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>

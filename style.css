@@ -1,0 +1,161 @@
+:root {
+    --bg: #1f2227;
+    --surface-top: #2a2e34;
+    --surface-bottom: #1e2126;
+    --text: #f2f4f7;
+    --muted: #8b919a;
+    --green: #7ed321;
+    --orange: #ff7a1a;
+    --border: rgba(255, 255, 255, 0.12);
+
+    --shadow-dark: #14161a;
+    --shadow-light: #2c3138;
+
+    --radius-card: 20px;
+    --gap: 0.85rem;
+    --pad: 1.25rem;
+    --speed: 180ms;
+    --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Mobile-first: card fills small screens, caps at 320px on larger ones */
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+}
+
+.calculator {
+    width: min(100%, 320px);
+    padding: var(--pad);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: linear-gradient(160deg, var(--surface-top), var(--surface-bottom));
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Display ---------- */
+.display {
+    min-height: 5.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 0 0.25rem 1rem;
+    overflow: hidden;
+}
+
+.display__history {
+    min-height: 1.2rem;
+    max-width: 100%;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.display__current {
+    max-width: 100%;
+    font-size: 2.1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    transition: font-size var(--speed) ease;
+}
+
+/* Classes added by JS as the number grows, so it never breaks the layout */
+.display__current.is-long {
+    font-size: 1.6rem;
+}
+
+.display__current.is-xlong {
+    font-size: 1.2rem;
+}
+
+/* ---------- Keypad ---------- */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+}
+
+.btn {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 50%;
+    font: 500 1rem var(--font);
+    color: var(--text);
+    cursor: pointer;
+    background: linear-gradient(145deg, var(--surface-top), var(--surface-bottom));
+    /* raised look: dark shadow bottom-right, light shadow top-left */
+    box-shadow: 5px 5px 10px var(--shadow-dark), -4px -4px 9px var(--shadow-light);
+    transition: box-shadow var(--speed) ease, transform var(--speed) ease,
+        filter var(--speed) ease, color var(--speed) ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+/* pressed look: inset shadows (.is-pressed is set by the keyboard handler) */
+.btn:active,
+.btn.is-pressed {
+    transform: scale(0.96);
+    filter: none;
+    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+.btn--accent {
+    color: var(--green);
+}
+
+.btn--equals {
+    color: #fff;
+    background: var(--orange);
+    box-shadow: 0 0 18px rgba(255, 122, 26, 0.45), 4px 4px 10px var(--shadow-dark);
+}
+
+.btn--equals:hover {
+    filter: brightness(1.08);
+}
+
+.btn--equals:active,
+.btn--equals.is-pressed {
+    box-shadow: inset 3px 3px 7px rgba(0, 0, 0, 0.35), 0 0 12px rgba(255, 122, 26, 0.35);
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 480px) {
+    .calculator {
+        --pad: 1.5rem;
+    }
+
+    .btn {
+        font-size: 1.05rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
